@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-chat-bg: #f9fafb;
+  --color-chat-bubble-user: #3b82f6;
+  --color-chat-bubble-bot: #ffffff;
+  --color-sidebar-bg: #ffffff;
+}
+
+.dark {
+  --color-chat-bg: #030712;
+  --color-chat-bubble-bot: #1f2937;
+  --color-sidebar-bg: #111827;
+  --color-gray-900: #f9fafb;
+  --color-gray-800: #f3f4f6;
+  --color-gray-600: #d1d5db;
+  --color-gray-500: #9ca3af;
+  --color-gray-400: #6b7280;
+  --color-gray-200: #374151;
+  --color-gray-100: #1f2937;
+  --color-gray-50: #111827;
+  --color-white: #111827;
+  --color-border: #374151;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-chat-bg text-gray-900 transition-colors duration-300;
+  }
+}
+
+.dark .bg-white {
+  @apply bg-gray-900;
+}
+
+.dark .border-gray-200, .dark .border-gray-100, .dark .border-gray-50 {
+  @apply border-gray-800;
+}
+
+.dark .text-gray-900 {
+  @apply text-gray-100;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-400;
+}
+
+.dark .text-gray-500 {
+  @apply text-gray-400;
+}
+
+.dark .hover:bg-gray-50 {
+  @apply hover:bg-gray-800;
+}
+
+.dark .hover:bg-gray-100 {
+  @apply hover:bg-gray-800;
+}
+
+.dark .markdown-body code {
+  @apply bg-gray-800 text-gray-300;
+}
+
+.dark .markdown-body pre {
+  @apply bg-black border border-gray-800;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-chat-bg text-gray-900;
+  }
+}
+
+.markdown-body {
+  @apply text-sm leading-relaxed;
+}
+
+.markdown-body p {
+  @apply mb-2 last:mb-0;
+}
+
+.markdown-body code {
+  @apply font-mono bg-gray-100 px-1 rounded text-xs;
+}
+
+.markdown-body pre {
+  @apply bg-gray-900 text-gray-100 p-3 rounded-lg my-2 overflow-x-auto;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent p-0 text-gray-100;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply ml-4 mb-2;
+}
+
+.markdown-body li {
+  @apply mb-1;
+}
